@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Defence in depth (GitHub Pages sets no headers). connect-src stays broad: the join link names the signalling server, which may be a plain http/ws one on a LAN. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: wss: http: ws: blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: wss: http: ws: blob: data:; frame-src https://www.youtube.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Atlas VTT · Join</title>
-  <script type="module" crossorigin src="./assets/index-4snFg5ko.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BeoU1IN-.css">
+  <script type="module" crossorigin src="./assets/index-CIriVHy6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C8ePctky.css">
 </head>
 <body>
   <div id="screen" class="screen">
@@ -50,6 +50,7 @@
         <button id="dice-log-button" class="icon-button" type="button" aria-label="Dice log" aria-expanded="false" aria-controls="dice-log"></button>
         <button id="sheet-button" class="icon-button" type="button" aria-label="Your sheets" aria-expanded="false" aria-controls="sheet-panel" hidden></button>
         <button id="handout-button" class="icon-button" type="button" aria-label="Shown image" aria-expanded="false" aria-controls="handout" hidden></button>
+        <button id="music-button" class="icon-button music-button" type="button" aria-label="Muzyka" aria-expanded="false" aria-controls="music-box" hidden></button>
         <button id="menu-button" class="icon-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
       </div>
     </header>
@@ -76,6 +77,7 @@
         <p id="turn-notice" class="turn-notice" role="status" hidden></p>
         <p id="move-notice" class="move-notice" role="status" hidden></p>
         <p id="board-notice" class="move-notice" role="status" hidden>The 3D board closed this page last time (too little memory). The map is in 2D; tap 3D to try again.</p>
+        <button id="music-tap" class="music-tap" type="button" hidden>Włącz muzykę</button>
         <div id="dice-toast" class="dice-toasts" aria-live="polite" hidden></div>
       </div>
       <div id="dice-throws" class="dice-throws"></div>
@@ -118,6 +120,19 @@
       </div>
       <div id="note-body" class="note-body"></div>
     </aside>
+    <!-- The GM's music: sound sent live, or YouTube's or SoundCloud's own player; its volume is this player's own. -->
+    <section id="music-box" class="music-box is-closed" hidden aria-label="Muzyka" lang="pl">
+      <div class="music-head">
+        <span id="music-title" class="music-title" role="status"></span>
+        <button id="music-close" class="icon-button" type="button" aria-label="Schowaj okienko muzyki">×</button>
+      </div>
+      <div class="music-level">
+        <button id="music-mute" class="icon-button" type="button" aria-label="Wycisz"></button>
+        <input id="music-volume" type="range" min="0" max="100" step="1" aria-label="Głośność muzyki u ciebie">
+      </div>
+      <div id="music-video" class="music-video" hidden></div>
+      <audio id="music-audio"></audio>
+    </section>
     <aside id="menu" class="menu" hidden aria-label="Menu">
       <div class="menu-header">
         <h2>Players</h2>
