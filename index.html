@@ -7,8 +7,8 @@
   <!-- Defence in depth (GitHub Pages sets no headers). connect-src stays broad: the join link names the signalling server, which may be a plain http/ws one on a LAN. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: wss: http: ws: blob: data:; frame-src https://www.youtube.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Atlas VTT · Join</title>
-  <script type="module" crossorigin src="./assets/index-CIriVHy6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C8ePctky.css">
+  <script type="module" crossorigin src="./assets/index-CQOlb726.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BWYm57CW.css">
 </head>
 <body>
   <div id="screen" class="screen">
@@ -129,7 +129,9 @@
       <div class="music-level">
         <button id="music-mute" class="icon-button" type="button" aria-label="Wycisz"></button>
         <input id="music-volume" type="range" min="0" max="100" step="1" aria-label="Głośność muzyki u ciebie">
+        <output id="music-percent" class="music-percent" for="music-volume"></output>
       </div>
+      <p class="music-note">Ta głośność jest tylko twoja.</p>
       <div id="music-video" class="music-video" hidden></div>
       <audio id="music-audio"></audio>
     </section>
